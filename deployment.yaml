@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: student-deployment
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: student-app
+
+  template:
+    metadata:
+      labels:
+        app: student-app
+
+    spec:
+      containers:
+        - name: student-container
+          image: abdoesawy123/student-management:v1
+          ports:
+            - containerPort: 80
